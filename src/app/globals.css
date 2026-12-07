@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+@theme {
+  /* Fonts */
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Enterprise SOC Color Palette */
+  --color-canvas: #FAF9F7;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #E6F0F0;
+  
+  --color-navy-primary: #101C2C;
+  --color-navy-secondary: #263548;
+  --color-navy-muted: #38485A;
+  --color-navy-code: #17212A;
+
+  --color-teal-deep: #174E4E;
+  --color-teal-hover: #103D3E;
+  --color-teal-muted: #2D6967;
+  --color-teal-dusty: #4B8580;
+  --color-teal-misty: #9EBDBC;
+
+  /* Functional Severity Tokens */
+  --color-severity-crit: #B91C1C;
+  --color-severity-crit-bg: #FEF2F2;
+  --color-severity-crit-border: #FECACA;
+  
+  --color-severity-high: #C2410C;
+  --color-severity-high-bg: #FFEDD5;
+  --color-severity-high-border: #FED7AA;
+
+  --color-severity-med: #B45309;
+  --color-severity-med-bg: #FEF3C7;
+  --color-severity-med-border: #FDE68A;
+
+  --color-severity-low: #4B8580;
+  --color-severity-low-bg: #E6F2F1;
+  --color-severity-low-border: #BCE0DC;
+
+  --color-severity-ok: #174E4E;
+  --color-severity-ok-bg: #E6F0F0;
+  --color-severity-ok-border: #B8DCDA;
+}
+
+@layer base {
+  :root {
+    --canvas: #FAF9F7;
+    --surface: #FFFFFF;
+    --border: rgba(158, 189, 188, 0.35);
+    --border-strong: rgba(56, 72, 90, 0.20);
+    --text-primary: #101C2C;
+    --text-secondary: #263548;
+    --text-muted: #38485A;
+    --text-mono: #17212A;
+    --teal-primary: #174E4E;
+    --teal-hover: #103D3E;
+    --teal-active: #2D6967;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--canvas);
+    color: var(--text-primary);
+  }
+
+  body {
+    background-color: #FAF9F7;
+    color: #101C2C;
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom Scrollbar for Enterprise Tables and Panels */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF9F7;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(158, 189, 188, 0.5);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 72, 90, 0.4);
+}
+
+/* Enterprise SOC Utilities */
+.soc-card {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(158, 189, 188, 0.35);
+  border-radius: 8px;
+  box-shadow: 0 1px 3px 0 rgba(16, 28, 44, 0.04), 0 1px 2px -1px rgba(16, 28, 44, 0.02);
+}
+
+.soc-card-hover {
+  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.soc-card-hover:hover {
+  border-color: rgba(56, 72, 90, 0.30);
+  box-shadow: 0 4px 6px -1px rgba(16, 28, 44, 0.06), 0 2px 4px -2px rgba(16, 28, 44, 0.03);
+}
+
+.soc-table-header {
+  background-color: #FAF9F7;
+  border-bottom: 1px solid rgba(158, 189, 188, 0.40);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #38485A;
+  font-weight: 600;
+}
+
+.soc-table-row {
+  background-color: #FFFFFF;
+  border-bottom: 1px solid rgba(158, 189, 188, 0.20);
+  transition: background-color 0.1s ease;
+}
+
+.soc-table-row:hover {
+  background-color: rgba(230, 240, 240, 0.50);
+}
+
+.soc-table-row-selected {
+  background-color: #E6F0F0;
+  border-left: 3px solid #174E4E;
+}
+
+/* Monospace Badges & IP Containers */
+.soc-mono-badge {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #17212A;
+  background-color: #FAF9F7;
+  border: 1px solid rgba(158, 189, 188, 0.4);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* Animations for Live Packet Rows */
+@keyframes rowFadeIn {
+  from {
+    background-color: #E6F0F0;
+  }
+  to {
+    background-color: #FFFFFF;
+  }
+}
+
+.soc-row-highlight {
+  animation: rowFadeIn 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ========================================================================= */
+/* Clean Enterprise SOC Navigation Bar Styles (Single-Row Flex)              */
+/* ========================================================================= */
+.soc-navbar {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  height: 60px !important;
+  padding: 0 20px !important;
+  gap: 16px !important;
+  box-sizing: border-box !important;
+  flex-wrap: nowrap !important;
+  background: #ffffff !important;
+  border-bottom: 1px solid #e5e7eb !important;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  overflow: hidden;
+  user-select: none;
+}
